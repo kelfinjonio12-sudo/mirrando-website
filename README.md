@@ -1,6 +1,6 @@
 # Mirrando Website
 
-[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/kelfinjonio12-sudo/mirrando-website)
+[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/LuckyFIN-1415/mirrando-website)
 
 This repository contains the source code for the official company profile and product catalog website for **Mirrando**, a local business from Bangka Belitung, Indonesia, specializing in high-quality orange-based beverages and snacks.
 
@@ -56,7 +56,7 @@ Follow these steps to set up and run the project locally.
 ### 3. Configure Environment Variables
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/kelfinjonio12-sudo/mirrando-website.git
+    git clone https://github.com/LuckyFIN-1415/mirrando-website.git
     cd mirrando-website
     ```
 2.  Create a `.env.local` file in the root of the project. Copy the contents below and replace the placeholder values with your Supabase project's API URL and Anon Key (found in `Project Settings > API`).
