@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mirrando Website
+
+[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/kelfinjonio12-sudo/mirrando-website)
+
+This repository contains the source code for the official company profile and product catalog website for **Mirrando**, a local business from Bangka Belitung, Indonesia, specializing in high-quality orange-based beverages and snacks.
+
+The website serves as a digital showcase for Mirrando's products, highlights its official certifications to build consumer trust, and provides a secure admin dashboard for content management. This project was developed as part of PT Timah (Persero) Tbk's Corporate Social Responsibility (CSR) program to support the digitalization of local SMEs.
+
+## Key Features
+
+### Public Website
+*   **Dynamic Product Catalog:** Browse products with search and category filtering (`minuman`, `camilan`).
+*   **Detailed Product Pages:** View product descriptions, pricing, and direct links to purchase on Shopee and TikTok Shop.
+*   **Certification Showcase:** Displays official BPOM, Halal MUI, and SNI certifications to build credibility.
+*   **Company Information:** An "About Us" page detailing Mirrando's story, mission, and milestones.
+*   **Contact Form & Info:** A functional contact form that saves messages to the database, alongside business contact details.
+*   **SEO Optimized:** Fully server-rendered with dynamic metadata, `sitemap.ts`, and `robots.ts` for enhanced search engine visibility.
+
+### Admin Dashboard
+*   **Secure Authentication:** The `/admin` route is protected by Supabase Auth, with a dedicated login page.
+*   **Product Management (CRUD):** A comprehensive interface to add, edit, and delete products, including details, images, external store links, and a "featured" flag.
+*   **Certification Management (CRUD):** Manage certification details, descriptions, and logos.
+*   **Contact Info Management:** A single page to easily update the business address, WhatsApp number, social media handles, and Google Maps embed URL.
+*   **Message Inbox:** View and manage incoming messages from the public contact form.
+
+## Tech Stack
+
+| Category         | Technology                               |
+| ---------------- | ---------------------------------------- |
+| Framework        | [Next.js](https://nextjs.org/) 15 (App Router) |
+| Language         | [TypeScript](https://www.typescriptlang.org/) |
+| Database         | [Supabase](https://supabase.com/) (PostgreSQL) |
+| Authentication   | Supabase Auth                            |
+| File Storage     | Supabase Storage                         |
+| Styling          | [Tailwind CSS](https://tailwindcss.com/) |
+| Deployment       | [Vercel](https://vercel.com/)            |
 
 ## Getting Started
 
-First, run the development server:
+Follow these steps to set up and run the project locally.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. Prerequisites
+*   Node.js (v20.x or later)
+*   npm, yarn, or pnpm
+*   A Supabase account
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Set up Supabase
+1.  **Create a Project:** Go to the [Supabase website](https://supabase.com/) and create a new project.
+2.  **Database Schema:** In your Supabase project dashboard, navigate to the **SQL Editor**. Copy the entire content of `supabase/schema.sql` from this repository and run it to create the necessary tables and row-level security policies.
+3.  **Seed Data (Optional):** To populate the database with dummy content, run the content of `supabase/seed.sql` in the SQL Editor.
+4.  **Storage Buckets:**
+    *   Navigate to the **Storage** section in your dashboard.
+    *   Create a new public bucket named `product-images`.
+    *   Create another new public bucket named `certification-images`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Configure Environment Variables
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/kelfinjonio12-sudo/mirrando-website.git
+    cd mirrando-website
+    ```
+2.  Create a `.env.local` file in the root of the project. Copy the contents below and replace the placeholder values with your Supabase project's API URL and Anon Key (found in `Project Settings > API`).
+    ```env
+    NEXT_PUBLIC_SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL"
+    NEXT_PUBLIC_SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY"
+    SUPABASE_SERVICE_ROLE_KEY="YOUR_SERVICE_ROLE_KEY"
+    ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Install Dependencies and Run
+1.  Install the project dependencies:
+    ```bash
+    npm install
+    ```
+2.  Run the development server:
+    ```bash
+    npm run dev
+    ```
+3.  Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 5. Admin Access
+To access the admin dashboard, you need to create an administrator user.
+1.  In your Supabase project, go to the **Authentication** section.
+2.  Add a new user with a valid email and a secure password.
+3.  Navigate to `http://localhost:3000/admin/login` and use these credentials to log in.
