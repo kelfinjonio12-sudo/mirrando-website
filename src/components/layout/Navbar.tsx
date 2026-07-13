@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 
 const navLinks = [
@@ -44,9 +45,13 @@ export default function Navbar() {
             href="/"
             className="flex items-center gap-2 group"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-400 shadow-md group-hover:shadow-orange-200 transition-shadow">
-              <span className="text-lg font-black text-white">M</span>
-            </div>
+            <Image
+              src="/logo.jpeg"
+              alt="Mirrando Logo"
+              width={36}
+              height={36}
+              className="rounded-full shadow-md group-hover:shadow-orange-200 transition-shadow"
+            />
             <div className="flex flex-col leading-none">
               <span className="text-base font-bold text-gray-900">Mirrando</span>
               <span className="text-[10px] text-gray-500 tracking-widest uppercase">Bangka Citrus</span>

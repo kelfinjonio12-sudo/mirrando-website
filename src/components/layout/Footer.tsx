@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { MessageCircle } from 'lucide-react';
 
 const footerLinks = {
@@ -25,9 +26,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2 group w-fit">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-400">
-                <span className="text-lg font-black text-white">M</span>
-              </div>
+              <Image
+                src="/logo.jpeg"
+                alt="Mirrando Logo"
+                width={40}
+                height={40}
+                className="rounded-full object-cover"
+              />
               <div className="flex flex-col leading-none">
                 <span className="text-base font-bold text-white">Mirrando</span>
                 <span className="text-[10px] text-gray-500 tracking-widest uppercase">Bangka Citrus</span>

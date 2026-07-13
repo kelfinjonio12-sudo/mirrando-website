@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -41,9 +42,13 @@ function Sidebar({ onClose }: { onClose?: () => void }) {
     <aside className="flex h-full flex-col bg-gray-900">
       {/* Brand */}
       <div className="flex items-center gap-3 px-6 py-5 border-b border-gray-700/50">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-400">
-          <span className="text-base font-black text-white">M</span>
-        </div>
+        <Image
+          src="/logo.jpeg"
+          alt="Mirrando Logo"
+          width={36}
+          height={36}
+          className="rounded-full object-cover"
+        />
         <div>
           <p className="text-sm font-bold text-white leading-none">Mirrando</p>
           <p className="text-xs text-gray-400 mt-0.5">Admin Dashboard</p>
