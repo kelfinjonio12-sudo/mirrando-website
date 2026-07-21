@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Mail, CheckCircle, RefreshCw, Trash2 } from 'lucide-react';
+import { Mail, CheckCircle, RefreshCw, Trash2, Download } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import ToastContainer from '@/components/ui/Toast';
@@ -46,20 +46,58 @@ export default function AdminPesanPage() {
     setDeleteId(null);
   };
 
+  const handleExportCSV = () => {
+    if (messages.length === 0) {
+      toast.error('Tidak ada data untuk diexport');
+      return;
+    }
+
+    const headers = ['Nama', 'Email', 'Pesan', 'Tanggal', 'Status'];
+    const rows = messages.map(msg => {
+      const name = `"${msg.name.replace(/"/g, '""')}"`;
+      const email = `"${msg.email.replace(/"/g, '""')}"`;
+      const message = `"${msg.message.replace(/"/g, '""')}"`;
+      const date = `"${formatDate(msg.created_at)}"`;
+      const status = msg.is_read ? '"Dibaca"' : '"Belum dibaca"';
+      return [name, email, message, date, status].join(',');
+    });
+
+    const csvContent = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement('a');
+    link.href = url;
+    const today = new Date().toISOString().split('T')[0];
+    link.setAttribute('download', `pesan-mirrando-${today}.csv`);
+    
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    
+    toast.success('Data pesan berhasil diexport');
+  };
+
   const unreadCount = messages.filter((m) => !m.is_read).length;
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-black text-gray-900">Pesan Masuk</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             {messages.length} pesan total{unreadCount > 0 && `, ${unreadCount} belum dibaca`}
           </p>
         </div>
-        <button onClick={fetchMessages} className="rounded-xl border border-gray-200 bg-white p-2.5 text-gray-600 hover:bg-gray-50 transition-colors">
-          <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
-        </button>
+        <div className="flex items-center gap-3">
+          <button onClick={handleExportCSV} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+            <Download className="h-4 w-4 text-gray-500" /> Export CSV
+          </button>
+          <button onClick={fetchMessages} className="rounded-xl border border-gray-200 bg-white p-2.5 text-gray-600 hover:bg-gray-50 transition-colors">
+            <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+          </button>
+        </div>
       </div>
 
       {isLoading ? (

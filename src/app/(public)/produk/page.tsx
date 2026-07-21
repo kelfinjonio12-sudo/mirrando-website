@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import ProdukClient from './ProdukClient';
+import ProductCardSkeleton from '@/components/ui/ProductCardSkeleton';
 
 export const metadata: Metadata = {
   title: 'Katalog Produk — Mirrando',
@@ -34,7 +35,7 @@ export default function ProdukPage() {
           <Suspense fallback={
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="rounded-2xl bg-gray-100 animate-pulse aspect-[4/5]" />
+                <ProductCardSkeleton key={i} />
               ))}
             </div>
           }>

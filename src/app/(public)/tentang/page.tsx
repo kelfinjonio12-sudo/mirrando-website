@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { Users, MapPin, Calendar, Heart } from 'lucide-react';
+import { createClient } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
   title: 'Tentang Kami — Mirrando',
@@ -20,7 +22,17 @@ const milestones = [
   { year: '2024', event: 'Ekspansi ke platform digital: Shopee & TikTok Shop' },
 ];
 
-export default function TentangPage() {
+export default async function TentangPage() {
+  // Ambil about_photo_url dari database
+  const supabase = await createClient();
+  const { data: contactInfo } = await supabase
+    .from('contact_info')
+    .select('about_photo_url')
+    .eq('id', 1)
+    .single();
+
+  const aboutPhotoUrl = (contactInfo as { about_photo_url: string | null } | null)?.about_photo_url ?? null;
+
   return (
     <main className="pt-16">
       {/* ─── Header ──────────────────────────────────────────── */}
@@ -86,17 +98,29 @@ export default function TentangPage() {
               </div>
             </div>
 
-            {/* Image placeholder */}
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-orange-100 to-amber-100 aspect-[4/3] flex items-center justify-center">
-              <div className="text-center p-8">
-                <div className="text-8xl mb-4">🍊</div>
-                <p className="text-gray-500 text-sm font-medium">
-                  Foto proses produksi<br />akan segera hadir
-                </p>
-              </div>
-              <div className="absolute top-4 right-4 rounded-full bg-white/80 backdrop-blur-sm px-3 py-1.5 text-xs font-medium text-gray-600">
-                Foto Asli Segera Tersedia
-              </div>
+            {/* ─── Foto / Placeholder ──────────────────────────── */}
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-orange-100 to-amber-100 aspect-[4/3]">
+              {aboutPhotoUrl ? (
+                <Image
+                  src={aboutPhotoUrl}
+                  alt="Foto proses produksi Mirrando"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center">
+                  <div className="text-center p-8">
+                    <div className="text-8xl mb-4">🍊</div>
+                    <p className="text-gray-500 text-sm font-medium">
+                      Foto proses produksi<br />akan segera hadir
+                    </p>
+                  </div>
+                  <div className="absolute top-4 right-4 rounded-full bg-white/80 backdrop-blur-sm px-3 py-1.5 text-xs font-medium text-gray-600">
+                    Foto Asli Segera Tersedia
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

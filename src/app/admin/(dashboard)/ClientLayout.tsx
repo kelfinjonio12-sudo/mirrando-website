@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
@@ -14,6 +14,7 @@ import {
   Menu,
   X,
   ChevronRight,
+  Settings,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
@@ -23,12 +24,29 @@ const navItems = [
   { href: '/admin/sertifikasi', label: 'Sertifikasi', icon: Award },
   { href: '/admin/kontak', label: 'Info Kontak', icon: Phone },
   { href: '/admin/pesan', label: 'Pesan Masuk', icon: MessageSquare },
+  { href: '/admin/pengaturan', label: 'Pengaturan', icon: Settings },
 ];
 
 function Sidebar({ onClose }: { onClose?: () => void }) {
   const pathname = usePathname();
   const router = useRouter();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  // Fetch unread count, re-run whenever pathname changes (admin navigation)
+  useEffect(() => {
+    const fetchUnreadCount = async () => {
+      const supabase = createClient();
+      const { count } = await supabase
+        .from('contact_messages')
+        .select('*', { count: 'exact', head: true })
+        .eq('is_read', false);
+      
+      setUnreadCount(count ?? 0);
+    };
+
+    fetchUnreadCount();
+  }, [pathname]);
 
   const handleLogout = async () => {
     setIsLoggingOut(true);
@@ -83,7 +101,16 @@ function Sidebar({ onClose }: { onClose?: () => void }) {
             >
               <item.icon className="h-4.5 w-4.5 flex-shrink-0" />
               <span className="flex-1">{item.label}</span>
-              {isActive && <ChevronRight className="h-4 w-4 opacity-70" />}
+              
+              {/* Unread Badge for Pesan Masuk */}
+              {item.href === '/admin/pesan' && unreadCount > 0 && (
+                <span className="inline-flex h-5 items-center justify-center rounded-full bg-red-500 px-2 text-xs font-bold text-white">
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
+
+              {isActive && item.href !== '/admin/pesan' && <ChevronRight className="h-4 w-4 opacity-70" />}
+              {isActive && item.href === '/admin/pesan' && unreadCount === 0 && <ChevronRight className="h-4 w-4 opacity-70" />}
             </Link>
           );
         })}

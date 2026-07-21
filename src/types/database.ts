@@ -34,6 +34,7 @@ export interface ContactInfo {
   instagram: string | null;
   tiktok: string | null;
   maps_embed_url: string | null;
+  about_photo_url: string | null;
 }
 
 export interface ContactMessage {

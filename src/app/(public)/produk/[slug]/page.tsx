@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowLeft, Tag, ShoppingBag } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import CertificationBadge from '@/components/ui/CertificationBadge';
+import ShareButton from '@/components/ui/ShareButton';
 import type { Product, Certification } from '@/types/database';
 
 interface Props {
@@ -184,6 +185,12 @@ export default async function DetailProdukPage({ params }: Props) {
                   Link pembelian segera tersedia
                 </div>
               )}
+              
+              <ShareButton 
+                title={`${product.name} — Mirrando`}
+                text={`Cek produk menarik ini dari Mirrando: ${product.name}.`}
+                url={`${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/produk/${product.slug}`}
+              />
             </div>
 
             {/* Back link */}

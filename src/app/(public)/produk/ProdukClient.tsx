@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Search, Filter, ShoppingBag } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import ProductCard from '@/components/ui/ProductCard';
+import ProductCardSkeleton from '@/components/ui/ProductCardSkeleton';
 import type { Product, ProductCategory } from '@/types/database';
 
 const categories: { value: 'semua' | ProductCategory; label: string }[] = [
@@ -101,7 +102,7 @@ export default function ProdukClient() {
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="rounded-2xl bg-gray-100 animate-pulse aspect-[4/5]" />
+            <ProductCardSkeleton key={i} />
           ))}
         </div>
       ) : filtered.length > 0 ? (

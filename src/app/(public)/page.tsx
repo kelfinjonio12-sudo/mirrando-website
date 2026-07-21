@@ -4,6 +4,7 @@ import { ArrowRight, ShoppingCart, Shield, Star, Leaf, Award } from 'lucide-reac
 import { createClient } from '@/lib/supabase/server';
 import ProductCard from '@/components/ui/ProductCard';
 import CertificationBadge from '@/components/ui/CertificationBadge';
+import TestimonialMarquee from '@/components/ui/TestimonialMarquee';
 import type { Product, Certification } from '@/types/database';
 
 export const metadata: Metadata = {
@@ -263,6 +264,9 @@ export default async function BerandaPage() {
           </div>
         </div>
       </section>
+
+      {/* ─── Testimoni Pelanggan ────────────────────────────────── */}
+      <TestimonialMarquee />
     </main>
   );
 }
